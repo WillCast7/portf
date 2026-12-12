@@ -1,25 +1,23 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { HiOutlineServer, HiOutlineDatabase, HiOutlineCloud, HiOutlineDeviceMobile, HiCubeTransparent } from "react-icons/hi";
 
 const techImages = import.meta.glob<{ default: string }>('../../assets/technologies/*.{png,svg}', { eager: true });
 
+type Category = 'backend' | 'data' | 'cloud' | 'frontend' | 'ia';
+type Filter = 'all' | Category;
+
 interface TechItem {
     id: number;
-    category: 'backend' | 'data' | 'cloud' | 'frontend' | 'ia';
+    category: Category;
 }
 
 export default function Technologies() {
     const { t, i18n } = useTranslation();
-    const currentLang = i18n.language.startsWith('es') ? 'es' : 'en';
-    const [activeFilter, setActiveFilter] = useState<'all' | 'backend' | 'data' | 'cloud' | 'frontend' | 'ia'>('all');
+    const es = i18n.language.startsWith('es');
+    const [activeFilter, setActiveFilter] = useState<Filter>('all');
 
-    const getTechImageUrl = (iconName: string) => {
-        const key = `../../assets/technologies/${iconName}`;
-        return techImages[key]?.default || '';
-    };
+    const getTechImageUrl = (iconName: string) => techImages[`../../assets/technologies/${iconName}`]?.default || '';
 
-    // 28 technologies mapped to categories
     const techItems: TechItem[] = [
         // Backend & Architecture
         { id: 0, category: 'backend' },   // Java
@@ -53,89 +51,81 @@ export default function Technologies() {
         { id: 13, category: 'frontend' }, // Angular
         { id: 14, category: 'frontend' }, // React
         { id: 15, category: 'frontend' }, // Vue
-        // IA
-        { id: 28, category: 'ia' }, // Antigravity
-        { id: 29, category: 'ia' }, // Opencode
-        { id: 30, category: 'ia' }, // Claude
-        { id: 31, category: 'ia' }, // Kiro
+        // AI-assisted development
+        { id: 28, category: 'ia' },       // Antigravity
+        { id: 29, category: 'ia' },       // Claude
+        { id: 30, category: 'ia' },       // OpenCode
+        { id: 31, category: 'ia' },       // Kiro
     ];
 
-    const filteredItems = activeFilter === 'all'
-        ? techItems
-        : techItems.filter(item => item.category === activeFilter);
+    const filteredItems = activeFilter === 'all' ? techItems : techItems.filter((item) => item.category === activeFilter);
+    const count = (key: Filter) => (key === 'all' ? techItems.length : techItems.filter((i) => i.category === key).length);
 
-    const categories = [
-        { key: 'all', label: `${currentLang === 'es' ? 'Todas' : 'All'} (${techItems.length})`, icon: null },
-        { key: 'backend', label: currentLang === 'es' ? 'Backend & Core' : 'Backend & Core', icon: <HiOutlineServer className="text-base" /> },
-        { key: 'data', label: currentLang === 'es' ? 'Bases de Datos & SQL' : 'Databases & SQL', icon: <HiOutlineDatabase className="text-base" /> },
-        { key: 'cloud', label: currentLang === 'es' ? 'Cloud & DevOps' : 'Cloud & DevOps', icon: <HiOutlineCloud className="text-base" /> },
-        { key: 'frontend', label: currentLang === 'es' ? 'Frontend & Mobile' : 'Frontend & Mobile', icon: <HiOutlineDeviceMobile className="text-base" /> },
-        { key: 'ia', label: currentLang === 'es' ? 'IA' : 'IA', icon: <HiCubeTransparent className="text-base" /> },
+    const categories: { key: Filter; label: string }[] = [
+        { key: 'all', label: es ? 'Todas' : 'All' },
+        { key: 'backend', label: 'Backend & Core' },
+        { key: 'data', label: es ? 'Bases de datos' : 'Databases' },
+        { key: 'cloud', label: 'Cloud & DevOps' },
+        { key: 'frontend', label: 'Frontend & Mobile' },
+        { key: 'ia', label: es ? 'IA' : 'AI' },
     ];
 
     return (
-        <section id="technologies" className="w-full min-h-screen py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-[#0B0F17] relative overflow-hidden">
-            {/* Ambient lighting */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-teal-500/5 blur-[140px] rounded-full pointer-events-none" />
-
-            <div className="w-full max-w-6xl mx-auto relative z-10">
-                {/* Section Header */}
-                <div className="text-center max-w-3xl mx-auto mb-12">
-                    <span className="text-xs font-mono uppercase tracking-widest text-teal-400 font-bold mb-2 block">
-                        // {t('technologiesTitle')}
-                    </span>
-                    <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-                        {currentLang === 'es' ? 'Ecosistema Tecnológico & Dominio' : 'Technology Ecosystem & Stack'}
+        <section id="technologies" className="w-full py-20 md:py-28 px-4 sm:px-6 lg:px-10 bg-[#0B0F17]">
+            <div className="max-w-7xl mx-auto">
+                <header className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 md:mb-12">
+                    <h2 className="sheet-title lg:col-span-6">
+                        {es ? 'Ecosistema tecnológico' : 'Technology ecosystem'}
                     </h2>
-                    <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+                    <p className="lg:col-span-6 lg:pt-3 text-base text-[#A6B0BC] leading-relaxed">
                         {t('technologiesDescription')}
                     </p>
-                </div>
+                </header>
 
-                {/* Filter Tabs */}
-                <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
-                    {categories.map((cat) => (
-                        <button
-                            key={cat.key}
-                            onClick={() => setActiveFilter(cat.key as any)}
-                            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${activeFilter === cat.key
-                                ? 'bg-gradient-to-r from-[#0D9488] to-[#14B8A6] text-white shadow-lg shadow-teal-600/30 scale-105'
-                                : 'bg-white/5 border border-white/10 text-gray-300 hover:border-teal-400/40 hover:text-white'
+                {/* Legend / filters */}
+                <div role="tablist" aria-label={es ? 'Filtrar tecnologías' : 'Filter technologies'} className="flex flex-wrap gap-2 mb-8">
+                    {categories.map((cat) => {
+                        const active = activeFilter === cat.key;
+                        return (
+                            <button
+                                key={cat.key}
+                                role="tab"
+                                aria-selected={active}
+                                onClick={() => setActiveFilter(cat.key)}
+                                className={`h-10 px-4 rounded-[2px] text-[13px] font-semibold border transition-colors ${
+                                    active
+                                        ? 'bg-[#C9A75D] border-[#C9A75D] text-[#0B0F17]'
+                                        : 'bg-transparent border-[color:var(--line)] text-[#A6B0BC] hover:text-[#F4F1EA] hover:border-[color:var(--gold-line)]'
                                 }`}
-                        >
-                            {cat.icon}
-                            <span>{cat.label}</span>
-                        </button>
-                    ))}
+                            >
+                                {cat.label}
+                                <span className={`ml-2 tabular ${active ? 'text-[#0B0F17]/70' : 'text-[#7C8794]'}`}>{count(cat.key)}</span>
+                            </button>
+                        );
+                    })}
                 </div>
 
-                {/* Grid of Categorized Technologies */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+                {/* Parts schedule */}
+                <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 border-t border-l border-[color:var(--line-soft)]">
                     {filteredItems.map((item) => {
                         const iconName = t('technologyIcon' + item.id);
                         const iconTitle = t('technologyIconName' + item.id);
                         const imgSrc = getTechImageUrl(iconName);
-
                         return (
-                            <div
+                            <li
                                 key={item.id}
-                                className="glass-card-interactive p-4 rounded-2xl flex flex-col items-center justify-center text-center group cursor-pointer"
+                                className="group flex items-center gap-3 px-4 py-4 sm:py-5 border-r border-b border-[color:var(--line-soft)] hover:bg-[#0E1622] transition-colors"
                             >
-                                <div className="w-12 h-12 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
-                                    <img
-                                        src={imgSrc || `../src/assets/technologies/${iconName}`}
-                                        alt={iconTitle}
-                                        className="max-w-full max-h-full object-contain filter drop-shadow"
-                                        loading="lazy"
-                                    />
-                                </div>
-                                <span className="text-xs sm:text-sm font-semibold text-gray-200 group-hover:text-teal-300 transition-colors">
+                                <span className="w-10 h-10 shrink-0 flex items-center justify-center rounded-[2px] bg-[#F4F1EA] p-1.5">
+                                    {imgSrc && <img src={imgSrc} alt="" className="max-w-full max-h-full object-contain" loading="lazy" />}
+                                </span>
+                                <span className="text-sm font-semibold text-[#F4F1EA] group-hover:text-[#E2C88A] transition-colors truncate">
                                     {iconTitle}
                                 </span>
-                            </div>
+                            </li>
                         );
                     })}
-                </div>
+                </ul>
             </div>
         </section>
     );

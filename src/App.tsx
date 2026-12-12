@@ -10,7 +10,7 @@ import ContactMe from './components/segments/contactme'
 
 function App() {
   return (
-    <div className="w-full min-h-screen overflow-x-hidden bg-[#0B0F17] text-white selection:bg-teal-500 selection:text-white">
+    <div className="w-full min-h-screen overflow-x-hidden bg-[#0B0F17] text-[#F4F1EA]">
       <Navbar />
       <main>
         <Greeting />

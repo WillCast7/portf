@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "title": "Design System: William Castaño — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "neutral", "displayName": "Ink ground", "tonalRamp": ["#05070B", "#0B0F17", "#121926", "#1C2636", "#2C3A4F", "#4A5B73", "#8A99AD", "#D5DCE5"] },
+      "sheet": { "role": "neutral", "displayName": "Sheet", "tonalRamp": ["#070C13", "#0E1622", "#152131", "#1F2E42", "#324560", "#53698A", "#93A6C0", "#DCE4EE"] },
+      "sheet-deep": { "role": "neutral", "displayName": "Deep sheet", "tonalRamp": ["#05080D", "#0A1019", "#111A26", "#1A2636", "#2C3D53", "#4D6380", "#8EA1BA", "#D9E1EB"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "tonalRamp": ["#2B2924", "#4D4A42", "#77736A", "#A29E93", "#C6C2B8", "#DEDAD1", "#F4F1EA", "#FBFAF6"] },
+      "muted": { "role": "neutral", "displayName": "Muted copy", "tonalRamp": ["#1E2329", "#353D46", "#525C68", "#727D8A", "#8F99A5", "#A6B0BC", "#C8CFD7", "#EBEEF2"] },
+      "faint": { "role": "neutral", "displayName": "Faint metadata", "tonalRamp": ["#1A1E23", "#2C323A", "#434C56", "#5E6873", "#7C8794", "#9BA4AF", "#C1C7CE", "#E8EBEE"] },
+      "aquamarine": { "role": "primary", "displayName": "Aquamarine linework", "tonalRamp": ["#04312C", "#08514A", "#0D7468", "#11998A", "#14B8A6", "#2DD4BF", "#7EE7D9", "#D3F8F3"] },
+      "gold": { "role": "secondary", "displayName": "Gold annotation", "tonalRamp": ["#33280F", "#54431C", "#7A632C", "#A3853F", "#C9A75D", "#E2C88A", "#EFDDB4", "#FAF3E2"] },
+      "gold-light": { "role": "secondary", "displayName": "Gold hover", "tonalRamp": ["#3A2E12", "#5E4B20", "#866D33", "#AF914A", "#D2B06A", "#E2C88A", "#F0E0B9", "#FBF5E6"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero name only." },
+      "sheet-title": { "displayName": "Sheet title", "purpose": "One heading per section." },
+      "heading": { "displayName": "Heading", "purpose": "Roles, project names, modal titles." },
+      "body": { "displayName": "Body", "purpose": "Narrative and bullet copy." },
+      "label": { "displayName": "Field label", "purpose": "Gold small-caps names of fields in title blocks and tables." }
+    },
+    "shadows": [
+      { "name": "modal", "value": "0 30px 80px -30px rgba(0,0,0,0.9)", "purpose": "Separates dialogs from the dimmed page; nothing else casts a shadow." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All transitions and the hero sheet draw." },
+      { "name": "sheet-draw", "value": "1.1s scaleX/scaleY on frame lines, 0.9s settle on hero text", "purpose": "Single load moment; disabled under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold solid action; one per region.",
+      "html": "<button class=\"ds-btn-gold\">Descargar hoja de vida</button>",
+      "css": ".ds-btn-gold{font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;padding:15px 26px;border-radius:2px;border:1px solid #C9A75D;background:#C9A75D;color:#0B0F17;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1)}.ds-btn-gold:hover{background:#E2C88A;border-color:#E2C88A}.ds-btn-gold:focus-visible{outline:2px solid #C9A75D;outline-offset:3px}.ds-btn-gold:active{background:#A3853F}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hairline outline action next to the primary.",
+      "html": "<button class=\"ds-btn-line\">Ver proyectos</button>",
+      "css": ".ds-btn-line{font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:14px;padding:15px 26px;border-radius:2px;border:1px solid rgba(244,241,234,.28);background:transparent;color:#F4F1EA;cursor:pointer;transition:color .25s,border-color .25s}.ds-btn-line:hover{border-color:#2DD4BF;color:#2DD4BF}.ds-btn-line:focus-visible{outline:2px solid #C9A75D;outline-offset:3px}.ds-btn-line:active{color:#14B8A6}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Technology note on experience entries.",
+      "html": "<span class=\"ds-tag\">Spring Boot</span>",
+      "css": ".ds-tag{display:inline-flex;font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:500;padding:5px 10px;border:1px solid rgba(45,212,191,.14);border-radius:2px;color:#CBD3DC;background:rgba(11,15,23,.5)}"
+    },
+    {
+      "name": "Interactive Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Clickable sheet that draws gold crop marks on hover or focus.",
+      "html": "<button class=\"ds-panel\"><strong>Habilidades Técnicas</strong><span>Arquitectura con modelo C4, microservicios y DDD.</span></button>",
+      "css": ".ds-panel{position:relative;display:flex;flex-direction:column;gap:10px;text-align:left;padding:24px;background:#0E1622;border:1px solid rgba(45,212,191,.14);border-radius:2px;color:#F4F1EA;font-family:Montserrat,Arial,sans-serif;cursor:pointer;transition:border-color .35s cubic-bezier(.16,1,.3,1),background-color .35s}.ds-panel span{color:#A6B0BC;font-size:14px;line-height:1.6}.ds-panel::before,.ds-panel::after{content:'';position:absolute;width:14px;height:14px;opacity:0;transition:opacity .3s,transform .45s cubic-bezier(.16,1,.3,1)}.ds-panel::before{top:-7px;left:-7px;border-top:1px solid #C9A75D;border-left:1px solid #C9A75D;transform:translate(6px,6px)}.ds-panel::after{bottom:-7px;right:-7px;border-bottom:1px solid #C9A75D;border-right:1px solid #C9A75D;transform:translate(-6px,-6px)}.ds-panel:hover,.ds-panel:focus-visible{border-color:rgba(201,167,93,.45);background:#101A27;outline:none}.ds-panel:hover::before,.ds-panel:hover::after,.ds-panel:focus-visible::before,.ds-panel:focus-visible::after{opacity:1;transform:none}.ds-panel:active{background:#0A1019}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "description": "Labelled cells on a hairline grid for facts.",
+      "html": "<dl class=\"ds-tb\"><div><dt>Tecnología</dt><dd>10+ <small>años</small></dd></div><div><dt>Inglés</dt><dd>B2 <small>técnico</small></dd></div></dl>",
+      "css": ".ds-tb{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid rgba(45,212,191,.28);border-left:1px solid rgba(45,212,191,.28);font-family:Montserrat,Arial,sans-serif}.ds-tb>div{padding:12px 16px;border-right:1px solid rgba(45,212,191,.28);border-bottom:1px solid rgba(45,212,191,.28)}.ds-tb dt{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#C9A75D}.ds-tb dd{margin:4px 0 0;font-size:28px;font-weight:800;color:#F4F1EA;font-variant-numeric:tabular-nums}.ds-tb small{font-size:13px;font-weight:400;color:#A6B0BC}"
+    },
+    {
+      "name": "Dimension Line",
+      "kind": "custom",
+      "description": "Hairline with tick ends and a centred gold figure.",
+      "html": "<div class=\"ds-dim\"><span>10+ años · de la arquitectura a producción</span></div>",
+      "css": ".ds-dim{display:flex;align-items:center;gap:12px;color:#C9A75D;font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}.ds-dim::before,.ds-dim::after{content:'';flex:1;height:9px;border-top:1px solid rgba(45,212,191,.28);transform:translateY(4px)}.ds-dim::before{border-left:1px solid #2DD4BF}.ds-dim::after{border-right:1px solid #2DD4BF}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Fixed bar that gains an ink ground and hairline once scrolled.",
+      "html": "<nav class=\"ds-nav\"><strong>William Castaño</strong><a href=\"#\">Experiencia</a><a href=\"#\">Portafolio</a><a href=\"#\" class=\"ds-nav-cv\">Hoja de vida</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:28px;padding:18px 40px;background:#0B0F17;border-bottom:1px solid rgba(45,212,191,.28);font-family:Montserrat,Arial,sans-serif}.ds-nav strong{color:#F4F1EA;font-weight:800;margin-right:auto}.ds-nav a{color:#A6B0BC;font-size:13px;font-weight:500;text-decoration:none;transition:color .2s}.ds-nav a:hover{color:#F4F1EA}.ds-nav a:focus-visible{outline:2px solid #C9A75D;outline-offset:3px}.ds-nav .ds-nav-cv{background:#C9A75D;color:#0B0F17;padding:9px 16px;border-radius:2px;font-weight:700}.ds-nav .ds-nav-cv:hover{background:#E2C88A;color:#0B0F17}.ds-nav a:active{color:#C9A75D}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Plano técnico",
+    "overview": "The portfolio is a drawing set for a career. Each section is a sheet: a hairline frame, an optional 48px grid, dimension lines and title blocks (cajetín) that hold facts as labelled cells. It proves an architect who documents and ships, and refuses the dark developer-portfolio default of glass cards, glow hovers, light blobs and gradient names.",
+    "keyCharacteristics": [
+      "Aquamarine is linework and identity (frames, rules, the surname, company names); gold is annotation ink (labels, dimension figures, the one solid primary action per region).",
+      "Facts live in labelled cells, never in floating stat cards.",
+      "Square 2px corners everywhere; elevation comes from lines, not shadows."
+    ],
+    "rules": [
+      { "name": "The Annotation Rule", "body": "Gold is ink, never paint: it appears as text, hairlines and at most one solid block per region (the primary action or the active filter). No gold gradients, fills behind sections or glows.", "section": "colors" },
+      { "name": "The Linework Rule", "body": "Aquamarine draws structure. It never glows, never forms halos and never animates on hover.", "section": "colors" }
+    ],
+    "dos": [
+      "Do put every fact inside a labelled cell or table row.",
+      "Do keep one solid gold element per region.",
+      "Do animate only the hero sheet drawing itself on load; honour reduced motion."
+    ],
+    "donts": [
+      "Don't use glows, blurred light blobs, glass or gradient text.",
+      "Don't add eyebrow labels or `// section` kickers above headings.",
+      "Don't use emoji or glyphs as icons; use the react-icons outline set.",
+      "Don't round corners beyond 2px or add drop shadows to cards."
+    ]
+  }
+}

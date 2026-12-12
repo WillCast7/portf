@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { HiOutlineX } from 'react-icons/hi';
 
 type ModalProps = {
     isOpen: boolean;
@@ -8,49 +9,48 @@ type ModalProps = {
 };
 
 const SkillModal: React.FC<ModalProps> = ({ isOpen, closeModal, modalIndex }) => {
-    const {t} = useTranslation();
+    const { t } = useTranslation();
 
     useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden'; 
-        } else {
-            document.body.style.overflow = 'unset';
-        }
-
+        if (!isOpen) return;
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeModal(); };
+        document.body.style.overflow = 'hidden';
+        window.addEventListener('keydown', onKey);
         return () => {
             document.body.style.overflow = 'unset';
+            window.removeEventListener('keydown', onKey);
         };
-    }, [isOpen]);
+    }, [isOpen, closeModal]);
 
     if (!isOpen) return null;
-    return(
-        <div className="fixed inset-0 flex items-center justify-center z-50 backdrop-blur-sm bg-black/60 p-4 sm:p-6" onClick={closeModal}>
-            <div 
-                className="black-background rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-white/10 relative" 
+    return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F17]/85 p-4 sm:p-6" onClick={closeModal}>
+            <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="skill-modal-title"
+                className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#0E1622] border border-[color:var(--line)] rounded-[2px] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]"
                 onClick={(e) => e.stopPropagation()}
             >
-                <div className="flex justify-between items-start mb-4">
-                    <h2 className="font-bold text-xl sm:text-2xl text-white pr-4">
+                <div className="flex items-start justify-between gap-4 px-6 sm:px-8 pt-6 sm:pt-8 pb-5 border-b border-[color:var(--line-soft)]">
+                    <h2 id="skill-modal-title" className="text-xl sm:text-2xl font-bold text-[#F4F1EA] leading-snug">
                         {t('skillList' + modalIndex)}
                     </h2>
-                    <button 
-                        onClick={closeModal} 
-                        className="text-gray-400 hover:text-white text-xl font-bold p-1.5 leading-none rounded-lg hover:bg-white/10 transition-colors"
-                        aria-label="Close"
+                    <button
+                        onClick={closeModal}
+                        className="h-9 w-9 shrink-0 flex items-center justify-center border border-[color:var(--line)] rounded-[2px] text-[#A6B0BC] hover:text-[#F4F1EA] hover:border-[color:var(--gold-line)] bg-transparent"
+                        aria-label={t('closeButton')}
                     >
-                        ✕
+                        <HiOutlineX className="text-lg" />
                     </button>
                 </div>
-                
-                <p className="text-sm sm:text-base text-gray-300 leading-relaxed text-left sm:text-justify mb-6">
+
+                <p className="px-6 sm:px-8 py-6 text-base text-[#A6B0BC] leading-relaxed">
                     {t('skillDescription' + modalIndex)}
                 </p>
 
-                <div className="flex justify-end">
-                    <button 
-                        onClick={closeModal} 
-                        className="w-full sm:w-auto px-6 py-2.5 bg-gray-700 hover:bg-[#2b999a] text-white rounded-xl font-semibold text-sm transition-all duration-200"
-                    >
+                <div className="flex justify-end px-6 sm:px-8 pb-6 sm:pb-8">
+                    <button onClick={closeModal} className="btn btn-line btn-sm w-full sm:w-auto">
                         {t('closeButton')}
                     </button>
                 </div>
